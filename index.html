@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="app-name">Allino</title>
+    <link rel="icon" type="image/png" href="Allino.png">
+    <style>
+        /* CSS الأساسي */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+            direction: rtl;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .decoration a {
+            text-decoration: none;
+            font-weight: bold;
+            
+        }
+
+        h1 {
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+        #header-subtitle {
+            color: #6c757d;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #e9ecef;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background-color: #dee2e6;
+        }
+
+        .nav-btn.active {
+            background-color: #007bff;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Tool Sections */
+        .tool-section {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tool-title {
+            color: #28a745;
+            margin-top: 0;
+            border-bottom: 1px dashed #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        button:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Quiz Specific */
+        .quiz-question-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-option {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: #e2f0ff;
+            border-color: #007bff;
+        }
+        
+        #quiz-timer-display {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .result-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .mistake-item {
+            border: 1px solid #f8d7da;
+            background-color: #f8d7da;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        
+        .mistake-item blockquote {
+            border-right: 4px solid #dc3545;
+            padding-right: 10px;
+            margin: 10px 0;
+            color: #495057;
+            font-style: italic;
+        }
+        
+        /* Math Game Specific */
+        #math-game-area, #math-final-result {
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        #math-question-display {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #17a2b8;
+        }
+
+        #math-answer-input {
+            max-width: 200px;
+            margin: 0 auto 10px;
+        }
+
+        #math-timer-display, #math-score-display {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 5px 10px;
+            display: inline-block;
+        }
+
+        .lang-switch {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .lang-switch button {
+            background: none;
+            color: #007bff;
+            border: 1px solid #007bff;
+            padding: 5px 10px;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body dir="rtl">
+    <div class="container">
+        <header>
+            <h1 id="app-name">Allino</h1>
+            <p id="header-subtitle">أدوات تعليمية متقدمة.</p>
+        </header>
+
+        <nav class="nav-bar">
+            <button class="nav-btn active" id="nav-quiz" onclick="switchTool('quiz')">اختبار AI الذكي 🧠</button>
+            <button class="decoration"><a href="https://plantapp.lovable.app/tool/plant-identifier">Plant Knower</a></button>
+            <button class="nav-btn" id="nav-math-game" onclick="switchTool('math-game')">لعبة جدول الضرب ✖️</button>
+        </nav>
+        
+        <div class="lang-switch">
+            <button onclick="toggleLanguage('ar')">العربية</button>
+            <button onclick="toggleLanguage('en')">English</button>
+        </div>
+        
+        <div id="quiz-maker-tool" class="tool-section">
+            <h2 class="tool-title" id="quiz-maker-title">اختبار AI الذكي 🧠</h2>
+            <p id="quiz-maker-subtitle">أدخل الموضوع الذي تريد إجراء اختبار عليه. سيقوم الذكاء الاصطناعي بتحديد عدد الأسئلة ومستوى الصعوبة بشكل آلي.</p>
+            
+            <div id="quiz-settings-container">
+                <div class="form-group">
+                    <label for="quiz-input-text">موضوع الاختبار:</label>
+                    <input type="text" id="quiz-input-text">
+                </div>
+                
+                <div class="form-group" style="display: flex; gap: 20px;">
+                    <div style="flex-grow: 1;">
+                        <label for="quiz-type" id="quiz-type-label">نوع الأسئلة:</label>
+                        <select id="quiz-type">
+                            <option value="mcq" id="quiz-type-mcq">اختيار من متعدد (MCQ)</option>
+                            <option value="writing" id="quiz-type-writing">كتابة إجابة (يتطلب 3+ دقائق)</option>
+                        </select>
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <label for="quiz-duration" id="quiz-duration-label">مدة الاختبار:</label>
+                        <select id="quiz-duration">
+                            <option value="0.5">30 ثانية</option>
+                            <option value="1">1 دقائق</option>
+                            <option value="3" selected>3 دقائق</option>
+                            <option value="5">5 دقائق</option>
+                            <option value="10">10 دقائق</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="generate-quiz-btn" onclick="generateQuiz()">بدء الاختبار</button>
+            </div>
+            
+            <div id="quiz-result-section" class="hidden">
+                <h3 id="quiz-status-title" style="text-align: center; margin-top: 20px;"></h3>
+                <div id="loading-spinner-quiz" class="spinner hidden"></div>
+                
+                <p id="quiz-timer-display" style="text-align: center;"></p>
+                
+                <div id="quiz-container">
+                    </div>
+                
+                <div id="writing-input-area" class="hidden" style="margin-top: 20px;">
+                    <textarea id="writing-answer-input" rows="6"></textarea>
+                    <button id="submit-writing-answer-btn" style="margin-top: 10px;" onclick="handleSubmitWritingAnswer()"></button>
+                </div>
+
+                <div id="quiz-final-result" class="result-box hidden">
+                    <h3 id="final-score-title">🎉 تقييمك النهائي 🎉</h3>
+                    <p id="final-score-output" style="font-size: 1.1em; font-weight: bold;"></p>
+                    
+                    <h4 id="mistakes-title" style="margin-top: 20px;">تحليل الأخطاء:</h4>
+                    <div id="mistakes-container">
+                        </div>
+                    
+                    <button id="start-new-quiz-btn" style="margin-top: 20px;" onclick="resetQuiz()">بدء اختبار جديد</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="plant-knower-tool" class="tool-section hidden">
+            <h2 class="tool-title" id="plant-knower-title">خبير النباتات 🌿</h2>
+            <p id="plant-knower-subtitle">ارفع صورة النبات لتحصل على معلومات سريعة.</p>
+
+            <label class="file-upload-label" for="plant-file-input">انقر لرفع صورة النبات أو اسحبها هنا</label>
+            <input type="file" id="plant-file-input" accept="image/*" class="hidden">
+            <img id="plant-preview" class="hidden" alt="Plant preview">
+
+            <div class="input-controls" style="margin-top: 15px;">
+                <div class="full-width">
+                    <label for="plant-input">أو اكتب اسم النبات (اختياري):</label>
+                    <input type="text" id="plant-input" placeholder="مثال: شجرة الزيتون">
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                    <button id="identify-plant-btn" class="primary-btn" disabled>تحليل الصورة</button>
+                </div>
+            </div>
+
+            <div id="plant-result-section" class="result-section hidden">
+                <h3 id="plant-status-title"></h3>
+                <div id="loading-spinner-plant" class="spinner hidden"></div>
+                <div id="plant-output-content" class="output-content"></div>
+            </div>
+        </div>
+        
+        <div id="math-game-tool" class="tool-section hidden">
+            <h2 class="tool-title" id="math-game-title">لعبة جدول الضرب ✖️</h2>
+            <p id="math-game-subtitle">تدرب على جدول الضرب بسرعة ودقة.</p>
+            
+            <div id="math-game-controls-container">
+                <div class="form-group" style="display: flex; gap: 20px;">
+                    <div style="flex-grow: 1;">
+                        <label for="math-max-number" id="math-max-label">الحد الأقصى للرقم:</label>
+                        <input type="number" id="math-max-number" value="12" min="2" max="50">
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <label for="math-duration" id="math-duration-label">مدة اللعبة:</label>
+                        <select id="math-duration">
+                            <option value="1">1 دقائق</option>
+                            <option value="2" selected>2 دقائق</option>
+                            <option value="5">5 دقائق</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="start-math-game-btn" onclick="startMathGame()">بدء اللعبة</button>
+            </div>
+            
+            <div id="math-game-area" class="hidden">
+                <div>
+                    <span id="math-timer-display">الوقت: 02:00</span>
+                    <span id="math-score-display">النقاط: 0</span>
+                </div>
+                
+                <div id="math-question-display">12 x 12 = ?</div>
+                
+                <input type="number" id="math-answer-input" inputmode="numeric">
+                <p id="math-result-message" style="font-weight: bold;"></p>
+                
+                <button id="math-next-btn" style="margin-top: 10px;" onclick="checkMathAnswer()">الإجابة</button>
+                <button id="math-stop-btn" style="margin-top: 10px; background-color: #dc3545;" onclick="stopMathGame(true)">إنهاء اللعبة</button>
+            </div>
+            
+            <div id="math-final-result" class="result-box hidden">
+                <h3 id="math-final-title">نتيجة جدول الضرب النهائية</h3>
+                <p id="math-final-score" style="font-size: 1.1em; font-weight: bold;"></p>
+                <button id="math-start-new-btn" style="margin-top: 20px;" onclick="resetMathGame()">بدء لعبة جديدة</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // **تنبيه: يجب استبدال هذا المفتاح بمفتاح Gemini API الخاص بك**
+        const API_KEY = "AIzaSyBpSnoVhgpT1eWd_gbFRKk7jwN2aGFfkCs"; 
+        // الموديل النهائي المعتمد: gemini-2.5-flash
+        const GENERATE_URL_FLASH = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
+        const GENERATE_URL_PRO = GENERATE_URL_FLASH; 
+        
+        // #############################################
+        // تعريفات اللغات (LANGUAGES)
+        // #############################################
+        const LANGUAGES = {
+            ar: {
+                dir: 'rtl',
+                appName: 'منصة Allino التعليمية 📚',
+                headerSubtitle: 'أدوات تعليمية متقدمة.',
+                toolQuiz: 'اختبار AI الذكي 🧠', 
+                toolMathGame: 'لعبة جدول الضرب ✖️', 
+                
+                quizMakerTitle: 'اختبار AI الذكي 🧠', 
+                quizMakerSubtitle: 'أدخل الموضوع الذي تريد إجراء اختبار عليه. سيقوم الذكاء الاصطناعي بتحديد عدد الأسئلة ومستوى الصعوبة بشكل آلي.',
+                
+                quizTypeLabel: 'نوع الأسئلة:',
+                quizTypeMCQ: 'اختيار من متعدد (MCQ)',
+                quizTypeWriting: 'كتابة إجابة (يتطلب 3+ دقائق)',
+                
+                quizDurationLabel: 'مدة الاختبار:',
+                quizDurationMinutes: (min) => `${min} دقائق`,
+                quizDurationSeconds: (sec) => `${sec} ثانية`,
+
+                generateQuizBtn: 'بدء الاختبار',
+                quizStatusGenerating: 'جاري تحليل الموضوع وتوليد الأسئلة... الرجاء الانتظار.',
+                quizTimeDisplay: (time) => `الوقت المتبقي: ${time}`,
+                submitWritingAnswerBtn: 'إجابة السؤال التالي',
+                
+                finalScoreTitle: '🎉 تقييمك النهائي 🎉',
+                finalScoreOutput: (score, total, level) => `لقد حققت: ${score} من ${total} إجابات صحيحة. مستوى أدائك: **${level}**`,
+                mistakesTitle: 'تحليل الأخطاء:',
+                mistakesMCQ: (user, correct) => `اختيارك: ${user} | الإجابة الصحيحة: ${correct}`,
+                mistakesWriting: (user, correct, feedback) => `الإجابة الصحيحة: ${correct}<br>ملاحظات الذكاء الاصطناعي: ${feedback}<br>إجابتك: <blockquote>${user}</blockquote>`,
+                
+                levelExcellent: 'ممتاز',
+                levelGood: 'جيد',
+                levelNeedsImprovement: 'يحتاج لتحسين',
+                
+                startNewQuizBtn: 'بدء اختبار جديد',
+                errorQuizGenerate: 'فشل توليد الاختبار. تأكد من أن المفتاح صحيح والمحتوى كافٍ. الخطأ: ',
+                errorDurationWriting: 'يجب أن لا تقل مدة اختبار الكتابة عن 3 دقائق.',
+                
+                mathGameSubtitle: 'تدرب على جدول الضرب بسرعة ودقة.',
+                mathMaxLabel: 'الحد الأقصى للرقم:',
+                mathDurationLabel: 'مدة اللعبة:',
+                startMathGameBtn: 'بدء اللعبة',
+                mathNextBtn: 'السؤال التالي',
+                mathStopBtn: 'إنهاء اللعبة',
+                mathTimer: (time) => `الوقت: ${time}`,
+                mathScore: (score) => `النقاط: ${score}`,
+                mathFinalTitle: 'نتيجة جدول الضرب النهائية',
+                mathFinalScore: (correct, total, max) => `أجبت على ${correct} سؤال صحيح من أصل ${total}. أعلى رقم تم التدريب عليه: ${max}.`,
+                mathResultCorrect: 'صحيح! ✅',
+                mathResultIncorrect: 'خطأ. ❌',
+                
+                errorAPIKey: 'الرجاء التأكد من وضع مفتاح Gemini API في ملف app.js.',
+            },
+            en: {
+                dir: 'ltr',
+                appName: 'Allino Educational Platform 📚',
+                headerSubtitle: 'Advanced educational tools.',
+                toolQuiz: 'Smart AI Quiz 🧠', 
+                toolMathGame: 'Multiplication Game ✖️', 
+                
+                quizMakerTitle: 'Smart AI Quiz 🧠', 
+                quizMakerSubtitle: 'Enter the topic for your quiz. The AI will automatically determine the number of questions and difficulty level.',
+                
+                quizTypeLabel: 'Question Type:',
+                quizTypeMCQ: 'Multiple Choice (MCQ)',
+                quizTypeWriting: 'Answer Writing (Requires 3+ Minutes)',
+                
+                quizDurationLabel: 'Quiz Duration:',
+                quizDurationMinutes: (min) => `${min} Minutes`,
+                quizDurationSeconds: (sec) => `${sec} Seconds`,
+
+                generateQuizBtn: 'Start Quiz',
+                quizStatusGenerating: 'Analyzing topic and generating questions... Please wait.',
+                quizTimeDisplay: (time) => `Time Remaining: ${time}`,
+                submitWritingAnswerBtn: 'Submit & Next Question',
+
+                finalScoreTitle: '🎉 Your Final Assessment 🎉',
+                finalScoreOutput: (score, total, level) => `You scored: ${score} out of ${total} correct answers. Your performance level: **${level}**`,
+                mistakesTitle: 'Mistakes Analysis:',
+                mistakesMCQ: (user, correct) => `Your choice: ${user} | Correct Answer: ${correct}`,
+                mistakesWriting: (user, correct, feedback) => `Correct Answer: ${correct}<br>AI Feedback: ${feedback}<br>Your Answer: <blockquote>${user}</blockquote>`,
+                
+                levelExcellent: 'Excellent',
+                levelGood: 'Good',
+                levelNeedsImprovement: 'Needs Improvement',
+                
+                startNewQuizBtn: 'Start New Quiz',
+                errorQuizGenerate: 'Failed to generate the quiz. Ensure the API key is correct. Error: ',
+                errorDurationWriting: 'Writing quiz duration must be at least 3 minutes.',
+                
+                mathGameSubtitle: 'Practice multiplication tables quickly and accurately.',
+                mathMaxLabel: 'Max Number:',
+                mathDurationLabel: 'Game Duration:',
+                startMathGameBtn: 'Start Game',
+                mathNextBtn: 'Next Question',
+                mathStopBtn: 'Stop Game',
+                mathTimer: (time) => `Time: ${time}`,
+                mathScore: (score) => `Score: ${score}`,
+                mathFinalTitle: 'Final Multiplication Score',
+                mathFinalScore: (correct, total, max) => `You answered ${correct} correct questions out of ${total}. Max number used: ${max}.`,
+                mathResultCorrect: 'Correct! ✅',
+                mathResultIncorrect: 'Incorrect. ❌',
+                
+                errorAPIKey: 'Please make sure to set your Gemini API key in app.js.',
+            }
+        };
+
+        let currentLang = localStorage.getItem('appLang') || 'ar';
+        let lang = LANGUAGES[currentLang];
+
+        // #############################################
+        // المتغيرات الرئيسية وعناصر DOM
+        // #############################################
+
+        // General
+        const appName = document.getElementById('app-name');
+        const headerSubtitle = document.getElementById('header-subtitle');
+        const body = document.body;
+
+        // Navigation
+        const navQuiz = document.getElementById('nav-quiz');
+        const navMathGame = document.getElementById('nav-math-game');
+
+        // Tool Sections
+        const quizMakerTool = document.getElementById('quiz-maker-tool');
+        const mathGameTool = document.getElementById('math-game-tool');
+
+
+        // --- صانع الاختبارات (Quiz Maker) ---
+        const quizInputText = document.getElementById('quiz-input-text');
+        const quizTypeSelect = document.getElementById('quiz-type'); 
+        const quizDurationSelect = document.getElementById('quiz-duration'); 
+        const generateQuizBtn = document.getElementById('generate-quiz-btn');
+        const quizResultSection = document.getElementById('quiz-result-section');
+        const loadingSpinnerQuiz = document.getElementById('loading-spinner-quiz');
+        const quizContainer = document.getElementById('quiz-container');
+        const quizStatusTitle = document.getElementById('quiz-status-title');
+        const quizTimerDisplay = document.getElementById('quiz-timer-display'); 
+        const startNewQuizBtn = document.getElementById('start-new-quiz-btn');
+
+        const writingInputArea = document.getElementById('writing-input-area'); 
+        const writingAnswerInput = document.getElementById('writing-answer-input'); 
+        const submitWritingAnswerBtn = document.getElementById('submit-writing-answer-btn'); 
+
+        const quizFinalResult = document.getElementById('quiz-final-result'); 
+        const finalScoreTitle = document.getElementById('final-score-title'); 
+        const finalScoreOutput = document.getElementById('final-score-output'); 
+        const mistakesTitle = document.getElementById('mistakes-title'); 
+        const mistakesContainer = document.getElementById('mistakes-container'); 
+
+        let quizData = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let quizTimer;
+        let quizDurationSeconds = 0; 
+        let timerInterval;
+
+        // --- لعبة جدول الضرب (Math Game) ---
+        const mathGameControlsContainer = document.getElementById('math-game-controls-container');
+        const mathMaxNumberInput = document.getElementById('math-max-number');
+        const mathDurationSelect = document.getElementById('math-duration');
+        const startMathGameBtn = document.getElementById('start-math-game-btn');
+        const mathGameArea = document.getElementById('math-game-area');
+        const mathTimerDisplay = document.getElementById('math-timer-display');
+        const mathScoreDisplay = document.getElementById('math-score-display');
+        const mathQuestionDisplay = document.getElementById('math-question-display');
+        const mathAnswerInput = document.getElementById('math-answer-input');
+        const mathResultMessage = document.getElementById('math-result-message');
+        const mathNextBtn = document.getElementById('math-next-btn');
+        const mathStopBtn = document.getElementById('math-stop-btn');
+        const mathFinalResult = document.getElementById('math-final-result');
+        const mathFinalScore = document.getElementById('math-final-score');
+        const mathStartNewBtn = document.getElementById('math-start-new-btn');
+
+        let mathGameScore = 0;
+        let mathGameTotalQuestions = 0;
+        let mathGameTimer;
+        let mathGameInterval;
+        let currentMathAnswer = 0;
+
+
+        // #############################################
+        // وظائف المساعدة العامة (Utility Functions)
+        // #############################################
+
+        async function callGeminiAPI(prompt, url, imageBase64 = null) {
+            if (API_KEY === "ضع_مفتاح_API_الخاص_بك_هنا") {
+                alert(lang.errorAPIKey);
+                throw new Error(lang.errorAPIKey);
+            }
+            
+            const parts = [{ text: prompt }];
+            if (imageBase64) {
+                parts.push({
+                    inlineData: {
+                        data: imageBase64,
+                        mimeType: "image/jpeg"
+                    }
+                });
+            }
+
+            // الإعدادات التي يتم تمريرها في generationConfig
+            const generationSettings = {
+                temperature: 0.8, 
+                maxOutputTokens: 2048
+            };
+
+            // بناء جسم الطلب JSON
+            const requestBody = {
+                contents: [{ parts: parts }],
+                generationConfig: generationSettings, 
+            };
+            
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestBody)
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error("Gemini API Full Error:", errorText);
+                throw new Error(`HTTP error! status: ${response.status}. Check console for details or try a simpler topic.`);
+            }
+
+            const jsonResponse = await response.json();
+            
+            if (jsonResponse.candidates && jsonResponse.candidates.length > 0) {
+                if (jsonResponse.candidates[0].finishReason === 'SAFETY') {
+                    throw new Error("API request blocked due to safety settings. Try a different topic.");
+                }
+
+                const responseText = jsonResponse.candidates[0].content.parts[0].text;
+            
+                // محاولة استخلاص كود JSON من داخل أي ترميز markdown (مثل ```json ... ```)
+                const jsonMatch = responseText.match(/```json\s*([\s\S]*?)\s*```/);
+                
+                // إذا وجدنا ترميز JSON، نستخدم المحتوى داخله، وإلا نستخدم النص الخام
+                let cleanedJson = jsonMatch ? jsonMatch[1].trim() : responseText.trim();
+                
+                return cleanedJson;
+            } else if (jsonResponse.promptFeedback && jsonResponse.promptFeedback.blockReason) {
+                throw new Error(`Prompt blocked due to: ${jsonResponse.promptFeedback.blockReason}`);
+            } else {
+                throw new Error("API returned an empty or unreadable response.");
+            }
+        }
+
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // #############################################
+        // منطق اللغة (Language Logic)
+        // #############################################
+
+        function switchTool(tool) {
+            // إخفاء جميع الأقسام
+            quizMakerTool.classList.add('hidden');
+            mathGameTool.classList.add('hidden');
+            
+            // إزالة تفعيل الأزرار
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+            // إيقاف أي مؤقتات نشطة عند التبديل
+            clearInterval(timerInterval); 
+            clearInterval(mathGameInterval); 
+            
+            // عرض القسم المطلوب وتفعيل الزر
+            switch (tool) {
+                case 'quiz':
+                    quizMakerTool.classList.remove('hidden');
+                    navQuiz.classList.add('active');
+                    // إعادة ضبط الإعدادات عند العودة لصفحة الإعدادات
+                    if (!quizResultSection.classList.contains('hidden')) {
+                        startNewQuizBtn.click();
+                    }
+                    break;
+                case 'math-game':
+                    mathGameTool.classList.remove('hidden');
+                    navMathGame.classList.add('active');
+                    // إعادة ضبط لعبة جدول الضرب عند التبديل
+                    stopMathGame(false); 
+                    break;
+            }
+        }
+
+        function updateUIForLanguage(newLangKey) {
+            currentLang = newLangKey;
+            lang = LANGUAGES[currentLang];
+            body.dir = lang.dir;
+            
+            // General
+            appName.textContent = lang.appName;
+            headerSubtitle.textContent = lang.headerSubtitle;
+            navQuiz.textContent = lang.toolQuiz;
+            navMathGame.textContent = lang.toolMathGame;
+
+            // Quiz Maker
+            document.getElementById('quiz-maker-title').textContent = lang.quizMakerTitle;
+            document.getElementById('quiz-maker-subtitle').textContent = lang.quizMakerSubtitle;
+            generateQuizBtn.textContent = lang.generateQuizBtn;
+            startNewQuizBtn.textContent = lang.startNewQuizBtn;
+            
+            // نوع الأسئلة
+            document.getElementById('quiz-type-label').textContent = lang.quizTypeLabel;
+            document.getElementById('quiz-type-mcq').textContent = lang.quizTypeMCQ;
+            document.getElementById('quiz-type-writing').textContent = lang.quizTypeWriting;
+            
+            // مدة الاختبار
+            document.getElementById('quiz-duration-label').textContent = lang.quizDurationLabel;
+            
+            // تحديث خيارات المدة
+            Array.from(quizDurationSelect.options).forEach(option => {
+                const value = parseFloat(option.value);
+                if (value < 1) {
+                    option.textContent = lang.quizDurationSeconds(value * 60);
+                } else {
+                    option.textContent = lang.quizDurationMinutes(value);
+                }
+            });
+            
+            // زر إجابة الكتابة
+            submitWritingAnswerBtn.textContent = lang.submitWritingAnswerBtn;
+            
+            // تحديث نصوص النتيجة
+            finalScoreTitle.textContent = lang.finalScoreTitle;
+            mistakesTitle.textContent = lang.mistakesTitle;
+            
+            // Math Game
+            document.getElementById('math-game-title').textContent = lang.toolMathGame;
+            document.getElementById('math-game-subtitle').textContent = lang.mathGameSubtitle;
+            document.getElementById('math-max-label').textContent = lang.mathMaxLabel;
+            document.getElementById('math-duration-label').textContent = lang.mathDurationLabel;
+            startMathGameBtn.textContent = lang.startMathGameBtn;
+            mathNextBtn.textContent = lang.mathNextBtn;
+            mathStopBtn.textContent = lang.mathStopBtn;
+            mathStartNewBtn.textContent = lang.startNewQuizBtn;
+            document.getElementById('math-final-title').textContent = lang.mathFinalTitle;
+        }
+
+        function toggleLanguage(newLangKey) {
+            localStorage.setItem('appLang', newLangKey);
+            updateUIForLanguage(newLangKey);
+        }
+
+
+        // #############################################
+        // منطق صانع الاختبارات (Smart AI Quiz Logic)
+        // #############################################
+
+        quizTypeSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'writing') {
+                Array.from(quizDurationSelect.options).forEach(option => {
+                    if (parseFloat(option.value) < 3) {
+                        option.disabled = true;
+                    } else {
+                        option.disabled = false;
+                    }
+                });
+                if (parseFloat(quizDurationSelect.value) < 3) {
+                    quizDurationSelect.value = '3';
+                }
+            } else {
+                Array.from(quizDurationSelect.options).forEach(option => {
+                    option.disabled = false;
+                });
+            }
+        });
+
+
+        async function generateQuiz() {
+            const topic = quizInputText.value.trim();
+            const quizType = quizTypeSelect.value;
+            const durationMinutes = parseFloat(quizDurationSelect.value);
+            
+            if (!topic) {
+                alert("الرجاء إدخال موضوع الاختبار.");
+                return;
+            }
+            
+            if (quizType === 'writing' && durationMinutes < 3) {
+                alert(lang.errorDurationWriting);
+                return;
+            }
+
+            quizDurationSeconds = durationMinutes * 60;
+
+            // تهيئة الواجهة
+            quizResultSection.classList.remove('hidden');
+            quizContainer.innerHTML = '';
+            writingInputArea.classList.add('hidden');
+            quizFinalResult.classList.add('hidden');
+            loadingSpinnerQuiz.classList.remove('hidden');
+            generateQuizBtn.disabled = true;
+            startNewQuizBtn.classList.add('hidden');
+            
+            quizData = [];
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            const typePrompt = quizType === 'mcq' ? 'سؤال اختيار من متعدد (MCQ) بأربعة خيارات' : 'سؤال كتابي مفتوح يتطلب إجابة تفصيلية قصيرة';
+            
+            // **الحل النهائي المُلزم لتكييف اللغة: يجب أن تكون هذه أول تعليمات يراها النموذج.**
+            const languageInstruction = `إلزامياً: يجب عليك توليد جميع الأسئلة، الإجابات، الخيارات، والمحتوى النصي في JSON بنفس لغة الموضوع المُدخل "${topic}". إذا كان الموضوع بالإنجليزية، الإجابة إنجليزية. إذا كان الموضوع بالعربية، الإجابة عربية.`;
+
+            // البرومبت الآن يبدأ بالتعليمات المُلزمة للنموذج
+            const prompt = `${languageInstruction} 
+أنت مُنشئ ومُصحح اختبارات ذكي وخبير. الإجابة يجب أن تكون بصيغة JSON فقط، دون أي مقدمات أو شروحات، مع استخدام الصيغة التالية بالضبط.
+
+مهمتك الأولى: إنشاء اختبار حول الموضوع "${topic}".
+
+1.  يجب أن تكون جميع الأسئلة من نوع: ${typePrompt}.
+2.  مدة الاختبار المتاحة للطالب هي: ${durationMinutes} دقائق.
+3.  قم بتقدير صعوبة الموضوع (من 1 إلى 10).
+4.  قرر عدد الأسئلة المناسب.
+5.  مهمتك الثانية: تحديد معيار التقييم النهائي بناءً على صعوبة الموضوع (من 10) وعدد الأسئلة النهائي.
+
+صيغة JSON المطلوبة هي:
+{
+  "quiz_language": "اللغة التي استخدمتها لتوليد الأسئلة (ar أو en)",
+  "difficulty_rating": "صعوبة الموضوع من 1 إلى 10",
+  "number_of_questions": "العدد النهائي للأسئلة التي قررت توليدها",
+  "grading_scale": {
+    "excellent_threshold": "الحد الأدنى للدرجة (كنسبة مئوية) المطلوبة للحصول على مستوى ممتاز (مثال: 85%)",
+    "good_threshold": "الحد الأدنى للدرجة المطلوبة للحصول على مستوى جيد (مثال: 65%)"
+  },
+  "questions": [
+    {
+      "question_number": 1,
+      "question": "نص السؤال الأول",
+      "correct_answer": "الإجابة الصحيحة الكاملة (لأسئلة الكتابة) أو نص الخيار الصحيح (لـ MCQ)",
+      ${quizType === 'mcq' ? '"options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],' : ''}
+      "user_answer": null,
+      "is_correct": null,
+      "feedback": null 
+    },
+    // أضف العدد المناسب من الأسئلة هنا بناءً على المدة والصعوبة
+  ]
+}`;
+
+            try {
+                quizStatusTitle.textContent = lang.quizStatusGenerating;
+                // استخدام GENERATE_URL_FLASH
+                const responseText = await callGeminiAPI(prompt, GENERATE_URL_FLASH);
+                
+                // استخدام responseText مباشرة الذي تم تنظيفه مسبقاً في الدالة
+                const quizResponse = JSON.parse(responseText); 
+                
+                quizData = quizResponse.questions.map(q => ({
+                    ...q,
+                    quizType: quizType 
+                }));
+                
+                quizData.gradingScale = quizResponse.grading_scale;
+                quizData.difficulty = quizResponse.difficulty_rating;
+                
+                if (quizData.length > 0) {
+                    currentQuestionIndex = 0;
+                    startQuizTimer();
+                    displayQuestion(currentQuestionIndex);
+                } else {
+                    quizStatusTitle.textContent = "لم يتم توليد أي أسئلة. حاول تعديل الموضوع.";
+                }
+
+            } catch (error) {
+                quizStatusTitle.textContent = lang.errorQuizGenerate + error.message;
+                console.error("Quiz Generation Error:", error);
+            } finally {
+                loadingSpinnerQuiz.classList.add('hidden');
+                generateQuizBtn.disabled = false;
+                quizStatusTitle.classList.remove('hidden');
+            }
+        }
+
+        function startQuizTimer() {
+            quizTimer = quizDurationSeconds;
+            quizTimerDisplay.textContent = lang.quizTimeDisplay(formatTime(quizTimer));
+            
+            timerInterval = setInterval(() => {
+                quizTimer--;
+                quizTimerDisplay.textContent = lang.quizTimeDisplay(formatTime(quizTimer));
+                
+                if (quizTimer <= 0) {
+                    clearInterval(timerInterval);
+                    // إذا انتهى الوقت، نعتبر باقي الأسئلة غير مجاب عليها
+                    if (currentQuestionIndex < quizData.length) {
+                        while (currentQuestionIndex < quizData.length) {
+                            quizData[currentQuestionIndex].user_answer = null; 
+                            currentQuestionIndex++;
+                        }
+                    }
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function displayQuestion(index) {
+            if (index >= quizData.length) {
+                finishQuiz();
+                return;
+            }
+
+            const question = quizData[index];
+            quizStatusTitle.textContent = `السؤال رقم ${index + 1} من ${quizData.length}`;
+            
+            quizContainer.innerHTML = '';
+            writingInputArea.classList.add('hidden');
+
+            if (question.quizType === 'mcq') {
+                quizContainer.innerHTML = `
+                    <div class="quiz-question-card" data-index="${index}">
+                        <h4>${question.question}</h4>
+                        ${question.options.map((option) => `
+                            <div class="quiz-option" data-option="${option}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                document.querySelectorAll('.quiz-option').forEach(optionDiv => {
+                    optionDiv.addEventListener('click', handleMCQAnswer);
+                });
+                
+            } else if (question.quizType === 'writing') {
+                quizContainer.innerHTML = `
+                    <div class="quiz-question-card">
+                        <h4>${question.question}</h4>
+                    </div>
+                `;
+                writingInputArea.classList.remove('hidden');
+                writingAnswerInput.value = '';
+                writingAnswerInput.focus();
+            }
+        }
+
+        function handleMCQAnswer(event) {
+            const selectedOption = event.target;
+            const card = selectedOption.closest('.quiz-question-card');
+            const index = parseInt(card.dataset.index);
+            const question = quizData[index];
+            
+            question.user_answer = selectedOption.dataset.option;
+            
+            // تعطيل النقر بعد اختيار الإجابة
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.style.pointerEvents = 'none');
+            
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizData.length) {
+                setTimeout(() => displayQuestion(currentQuestionIndex), 500);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function handleSubmitWritingAnswer() {
+            const userAnswer = writingAnswerInput.value.trim();
+            const index = currentQuestionIndex;
+            const question = quizData[index];
+
+            if (!userAnswer) {
+                alert("الرجاء كتابة إجابتك أولاً.");
+                return;
+            }
+            
+            question.user_answer = userAnswer;
+            
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizData.length) {
+                displayQuestion(currentQuestionIndex);
+            } else {
+                finishQuiz();
+            }
+        }
+
+        async function finishQuiz() {
+            clearInterval(timerInterval);
+            
+            quizContainer.innerHTML = '';
+            writingInputArea.classList.add('hidden');
+            quizStatusTitle.textContent = "جاري تصحيح الاختبار وتحليل النتائج...";
+            loadingSpinnerQuiz.classList.remove('hidden');
+            startNewQuizBtn.classList.remove('hidden');
+            
+            const writingQuestionsToCorrect = quizData.filter(q => q.quizType === 'writing' && q.user_answer !== null);
+            
+            if (writingQuestionsToCorrect.length > 0) {
+                // **تعليمات تصحيح اللغة: تطلب من النموذج التصحيح والملاحظات بنفس لغة الأسئلة.**
+                const correctionPrompt = `أنت مصحح اختبارات خبير. الإجابة يجب أن تكون بصيغة JSON فقط، دون أي مقدمات. مهمتك هي تقييم مجموعة إجابات الطالب التالية.
+                يجب أن تكون جميع إجاباتك وملاحظاتك بنفس لغة السؤال.
+                لكل إجابة، يجب أن تحدد ما إذا كانت 'صحيحة' أو 'خاطئة' وإذا كانت خاطئة، قدم شرحاً موجزاً وواضحاً لسبب الخطأ والإجابة الصحيحة.
+                
+                صيغة JSON المطلوبة هي مصفوفة تحتوي على العناصر التالية لكل سؤال:
+                [
+                    {
+                        "question_number": 1,
+                        "is_correct": true/false, 
+                        "feedback": "شرح سبب الخطأ أو تأكيد الإجابة الصحيحة."
+                    },
+                    // ...
+                ]
+                
+                الأسئلة والإجابات للتصحيح:
+                ${JSON.stringify(writingQuestionsToCorrect.map(q => ({
+                    "question_number": q.question_number, 
+                    "question": q.question, 
+                    "correct_answer": q.correct_answer,
+                    "user_answer": q.user_answer
+                })))}`;
+                
+                try {
+                    // استخدام GENERATE_URL_FLASH للتصحيح أيضاً
+                    const correctionResponseText = await callGeminiAPI(correctionPrompt, GENERATE_URL_FLASH);
+                    
+                    const corrections = JSON.parse(correctionResponseText);
+                    
+                    // دمج نتائج التصحيح في quizData الأصلية
+                    corrections.forEach(c => {
+                        const originalQ = quizData.find(q => q.question_number === c.question_number);
+                        if (originalQ) {
+                            originalQ.is_correct = c.is_correct;
+                            originalQ.feedback = c.feedback;
+                        }
+                    });
+                    
+                } catch (error) {
+                    console.error("Correction Error:", error);
+                    quizStatusTitle.textContent = "تم الانتهاء من الاختبار، ولكن فشل تصحيح أسئلة الكتابة (راجع الأخطاء في وحدة التحكم).";
+                    // لضمان عرض النتيجة، قم بإنهاء الدالة هنا
+                    displayFinalResult(quizData.gradingScale);
+                    loadingSpinnerQuiz.classList.add('hidden');
+                    return;
+                }
+            }
+            
+            // تصحيح أسئلة الاختيار من متعدد
+            quizData.filter(q => q.quizType === 'mcq' && q.user_answer !== null).forEach(q => {
+                // قد يكون النص يحتوي على مسافات، لذا نقوم بتنظيفه
+                q.is_correct = (q.user_answer.trim() === q.correct_answer.trim());
+                q.feedback = q.is_correct ? null : q.correct_answer;
+            });
+            
+            // التعامل مع الأسئلة التي لم يتم الإجابة عليها (انتهى الوقت)
+            quizData.filter(q => q.user_answer === null).forEach(q => {
+                q.is_correct = false;
+                q.feedback = "لم يتم الإجابة (انتهى الوقت)";
+            });
+
+            displayFinalResult(quizData.gradingScale);
+            loadingSpinnerQuiz.classList.add('hidden');
+        }
+
+        function displayFinalResult(gradingScale) {
+            quizFinalResult.classList.remove('hidden');
+            quizStatusTitle.classList.add('hidden');
+            
+            // حساب الدرجة
+            score = quizData.filter(q => q.is_correct === true).length;
+            const total = quizData.length;
+            const percentage = total > 0 ? (score / total) * 100 : 0;
+            
+            let level = lang.levelNeedsImprovement;
+            if (percentage >= parseFloat(gradingScale.excellent_threshold)) {
+                level = lang.levelExcellent;
+            } else if (percentage >= parseFloat(gradingScale.good_threshold)) {
+                level = lang.levelGood;
+            }
+            
+            finalScoreOutput.innerHTML = lang.finalScoreOutput(score, total, level);
+            
+            // عرض الأخطاء
+            mistakesContainer.innerHTML = '';
+            quizData.filter(q => q.is_correct === false).forEach(q => {
+                let mistakeDetail;
+                if (q.quizType === 'mcq') {
+                    mistakeDetail = lang.mistakesMCQ(q.user_answer || 'لم يجب', q.correct_answer);
+                } else {
+                    mistakeDetail = lang.mistakesWriting(q.user_answer || 'لم يجب', q.correct_answer, q.feedback);
+                }
+                
+                const mistakeItem = document.createElement('div');
+                mistakeItem.classList.add('mistake-item');
+                mistakeItem.innerHTML = `
+                    <p style="font-weight: bold;">${q.question_number}. ${q.question}</p>
+                    <p>${mistakeDetail}</p>
+                `;
+                mistakesContainer.appendChild(mistakeItem);
+            });
+        }
+
+        function resetQuiz() {
+            quizResultSection.classList.add('hidden');
+            quizFinalResult.classList.add('hidden');
+            quizStatusTitle.classList.remove('hidden');
+            quizStatusTitle.textContent = lang.quizMakerSubtitle; // إعادة تعيين النص إلى العنوان الفرعي
+            quizInputText.value = '';
+            quizDurationSelect.value = '3';
+            clearInterval(timerInterval);
+        }
+        
+        // #############################################
+        // منطق لعبة جدول الضرب (Math Game Logic)
+        // #############################################
+
+        function generateMathQuestion() {
+            const max = parseInt(mathMaxNumberInput.value) || 12;
+            const num1 = Math.floor(Math.random() * max) + 1;
+            const num2 = Math.floor(Math.random() * max) + 1;
+            
+            mathQuestionDisplay.textContent = `${num1} × ${num2} = ?`;
+            currentMathAnswer = num1 * num2;
+            
+            mathAnswerInput.value = '';
+            mathResultMessage.textContent = '';
+            mathAnswerInput.focus();
+        }
+
+        function startMathGame() {
+            const durationMinutes = parseInt(mathDurationSelect.value) || 2;
+            mathGameTimer = durationMinutes * 60;
+            mathGameScore = 0;
+            mathGameTotalQuestions = 0;
+            
+            // إعداد الواجهة
+            mathGameControlsContainer.classList.add('hidden');
+            mathGameArea.classList.remove('hidden');
+            mathFinalResult.classList.add('hidden');
+            
+            mathTimerDisplay.textContent = lang.mathTimer(formatTime(mathGameTimer));
+            mathScoreDisplay.textContent = lang.mathScore(mathGameScore);
+            
+            generateMathQuestion();
+            
+            mathGameInterval = setInterval(() => {
+                mathGameTimer--;
+                mathTimerDisplay.textContent = lang.mathTimer(formatTime(mathGameTimer));
+                
+                if (mathGameTimer <= 0) {
+                    stopMathGame(true);
+                }
+            }, 1000);
+            
+            // تغيير وظيفة زر "التالي" إلى "تحقق" في البداية
+            mathNextBtn.textContent = 'تحقق'; 
+            mathNextBtn.onclick = checkMathAnswer;
+            
+            // إضافة مستمع لزر Enter في حقل الإدخال
+            mathAnswerInput.addEventListener('keypress', handleMathKeyPress);
+        }
+
+        function handleMathKeyPress(event) {
+            // تحقق إذا كان المفتاح المضغوط هو Enter (الكود 13)
+            if (event.key === 'Enter') {
+                event.preventDefault(); // منع الإرسال الافتراضي (إذا كان داخل نموذج)
+                if (mathNextBtn.textContent === 'تحقق') {
+                    checkMathAnswer();
+                } else if (mathNextBtn.textContent === lang.mathNextBtn) {
+                    generateNextMathQuestion();
+                }
+            }
+        }
+
+
+        function checkMathAnswer() {
+            const userAnswer = parseInt(mathAnswerInput.value);
+            
+            if (isNaN(userAnswer)) {
+                mathResultMessage.textContent = "الرجاء إدخال رقم.";
+                return;
+            }
+            
+            mathGameTotalQuestions++;
+            
+            if (userAnswer === currentMathAnswer) {
+                mathGameScore++;
+                mathResultMessage.textContent = lang.mathResultCorrect;
+            } else {
+                mathResultMessage.textContent = `${lang.mathResultIncorrect} (${currentMathAnswer})`;
+            }
+            
+            // تحديث النقاط
+            mathScoreDisplay.textContent = lang.mathScore(mathGameScore);
+            
+            // تغيير الزر لـ "السؤال التالي"
+            mathNextBtn.textContent = lang.mathNextBtn;
+            mathNextBtn.onclick = generateNextMathQuestion;
+        }
+
+        function generateNextMathQuestion() {
+            // إعادة تعيين وظيفة الزر لـ "تحقق" قبل إنشاء سؤال جديد
+            mathNextBtn.textContent = 'تحقق';
+            mathNextBtn.onclick = checkMathAnswer;
+            generateMathQuestion();
+        }
+
+        function stopMathGame(showResult) {
+            clearInterval(mathGameInterval);
+            mathAnswerInput.removeEventListener('keypress', handleMathKeyPress);
+
+            if (showResult) {
+                mathGameArea.classList.add('hidden');
+                mathFinalResult.classList.remove('hidden');
+                
+                const max = parseInt(mathMaxNumberInput.value) || 12;
+                mathFinalScore.innerHTML = lang.mathFinalScore(mathGameScore, mathGameTotalQuestions, max);
+            } else {
+                // إذا لم يتم عرض النتيجة، قم فقط بإخفاء منطقة اللعب والنتائج النهائية
+                mathGameArea.classList.add('hidden');
+                mathFinalResult.classList.add('hidden');
+                mathGameControlsContainer.classList.remove('hidden');
+            }
+        }
+
+        function resetMathGame() {
+            mathGameControlsContainer.classList.remove('hidden');
+            mathFinalResult.classList.add('hidden');
+            mathGameScore = 0;
+            mathGameTotalQuestions = 0;
+        }
+
+        // #############################################
+        // تهيئة البدء (Initialization)
+        // #############################################
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUIForLanguage(currentLang);
+            // ابدأ على أداة الاختبار بشكل افتراضي
+            switchTool('quiz'); 
+        });
+
+    </script>
+</body>
+</html>
